@@ -5,36 +5,175 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfólio - Paula Soares</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
-        h1 { color: #0366d6; }
-        h2 { border-bottom: 2px solid #eee; padding-bottom: 8px; margin-top: 40px; }
-        .projeto { margin-bottom: 20px; padding: 15px; background: #f6f8fa; border-radius: 8px; }
-        .projeto h3 { margin-top: 0; }
-        a { color: #0366d6; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #111;
+            background: #fff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+
+        /* Cabeçalho / Sobre */
+        header h1 { font-size: 2.6rem; font-weight: 700; margin-bottom: 12px; }
+        header p { max-width: 700px; color: #444; font-size: 1.1rem; }
+
+        /* Seção de projetos estilo "Meet our alumni" */
+        .projetos-section { margin-top: 80px; }
+        .projetos-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        .projetos-header h2 { font-size: 2rem; font-weight: 700; }
+        .contador { font-size: 1rem; color: #666; letter-spacing: 1px; }
+
+        .carrossel {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+        }
+        .carrossel::-webkit-scrollbar { height: 6px; }
+        .carrossel::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+        .card {
+            flex: 0 0 320px;
+            scroll-snap-align: start;
+            background: #f7f7f7;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s ease;
+        }
+        .card:hover { transform: translateY(-4px); }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #ddd;
+        }
+        .card-content { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .card-content h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .card-content .area {
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+        .card-content p { font-size: .95rem; color: #333; flex: 1; }
+        .card-content a {
+            margin-top: 16px;
+            font-size: .9rem;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+            align-self: flex-start;
+        }
+
+        /* Contato */
+        .contato { margin-top: 80px; border-top: 1px solid #eee; padding-top: 40px; }
+        .contato h2 { font-size: 1.6rem; margin-bottom: 16px; }
+        .contato a { color: #0366d6; text-decoration: none; }
+        .contato a:hover { text-decoration: underline; }
+        .contato ul { list-style: none; }
+        .contato li { margin-bottom: 8px; }
     </style>
 </head>
 <body>
-    <h1>Olá, eu sou Paula Soares</h1>
-    <p>Bem-vindo(a) ao meu portfólio online. Aqui você pode conhecer um pouco sobre mim e os projetos que desenvolvi.</p>
+    <div class="container">
+        <header>
+            <h1>Paula Soares</h1>
+            <p>Bem-vindo(a) ao meu portfólio. Aqui você encontra uma seleção dos meus projetos, estudos e trabalhos recentes. Substitua este texto pela sua apresentação real.</p>
+        </header>
 
-    <h2>Sobre Mim</h2>
-    <p>Escreva aqui uma breve apresentação sobre você: sua área de atuação, interesses, habilidades, etc.</p>
+        <section class="projetos-section">
+            <div class="projetos-header">
+                <h2>Meus projetos</h2>
+                <span class="contador" id="contador">01 / 04</span>
+            </div>
 
-    <h2>Projetos</h2>
-    <div class="projeto">
-        <h3>Projeto 1</h3>
-        <p>Descrição breve do seu primeiro projeto. O que você fez, quais ferramentas usou, o que aprendeu.</p>
+            <div class="carrossel" id="carrossel">
+                <!-- PROJETO 1 -->
+                <article class="card">
+                    <img src="https://via.placeholder.com/640x440?text=Projeto+1" alt="Projeto 1">
+                    <div class="card-content">
+                        <h3>Nome do Projeto 1</h3>
+                        <span class="area">Categoria / Área</span>
+                        <p>Descrição breve do projeto: o que você fez, quais ferramentas usou e qual foi o resultado.</p>
+                        <a href="#">Ver projeto →</a>
+                    </div>
+                </article>
+
+                <!-- PROJETO 2 -->
+                <article class="card">
+                    <img src="https://via.placeholder.com/640x440?text=Projeto+2" alt="Projeto 2">
+                    <div class="card-content">
+                        <h3>Nome do Projeto 2</h3>
+                        <span class="area">Categoria / Área</span>
+                        <p>Descrição breve do segundo projeto.</p>
+                        <a href="#">Ver projeto →</a>
+                    </div>
+                </article>
+
+                <!-- PROJETO 3 -->
+                <article class="card">
+                    <img src="https://via.placeholder.com/640x440?text=Projeto+3" alt="Projeto 3">
+                    <div class="card-content">
+                        <h3>Nome do Projeto 3</h3>
+                        <span class="area">Categoria / Área</span>
+                        <p>Descrição breve do terceiro projeto.</p>
+                        <a href="#">Ver projeto →</a>
+                    </div>
+                </article>
+
+                <!-- PROJETO 4 -->
+                <article class="card">
+                    <img src="https://via.placeholder.com/640x440?text=Projeto+4" alt="Projeto 4">
+                    <div class="card-content">
+                        <h3>Nome do Projeto 4</h3>
+                        <span class="area">Categoria / Área</span>
+                        <p>Descrição breve do quarto projeto.</p>
+                        <a href="#">Ver projeto →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="contato">
+            <h2>Contato</h2>
+            <ul>
+                <li>GitHub: <a href="https://github.com/soaresdelapaula">github.com/soaresdelapaula</a></li>
+                <li>E-mail: seuemail@exemplo.com</li>
+            </ul>
+        </section>
     </div>
-    <div class="projeto">
-        <h3>Projeto 2</h3>
-        <p>Descrição breve do seu segundo projeto.</p>
-    </div>
 
-    <h2>Contato</h2>
-    <ul>
-        <li>GitHub: <a href="https://github.com/soaresdelapaula">github.com/soaresdelapaula</a></li>
-        <li>E-mail: seuemail@exemplo.com</li>
-    </ul>
+    <script>
+        // Atualiza o contador 01 / 04 conforme você rola o carrossel
+        const carrossel = document.getElementById('carrossel');
+        const contador = document.getElementById('contador');
+        const cards = carrossel.querySelectorAll('.card');
+
+        function atualizarContador() {
+            const scrollLeft = carrossel.scrollLeft;
+            const cardWidth = cards[0].offsetWidth + 24; // largura + gap
+            const index = Math.round(scrollLeft / cardWidth) + 1;
+            const atual = String(Math.min(index, cards.length)).padStart(2, '0');
+            const total = String(cards.length).padStart(2, '0');
+            contador.textContent = `${atual} / ${total}`;
+        }
+
+        carrossel.addEventListener('scroll', atualizarContador);
+        atualizarContador();
+    </script>
 </body>
 </html>

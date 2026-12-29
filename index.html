@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paula Soares</title>
+    <title>Paula Soares — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -15,15 +15,12 @@
             color: #000000;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
             padding: 36px 48px;
-            display: flex;
-            flex-direction: column;
         }
 
         a { color: inherit; text-decoration: none; }
 
-        /* Topo: LI GH TW MAIL */
+        /* Top navigation: LI GH BE MAIL */
         .top-nav {
             display: flex;
             gap: 24px;
@@ -34,20 +31,18 @@
         }
         .top-nav a:hover { color: #000; }
 
-        /* Layout principal em 2 colunas */
-        .main {
-            flex: 1;
+        /* Hero section (matches your reference print) */
+        .hero-section {
+            min-height: 85vh;
             display: grid;
             grid-template-columns: 1.3fr 1fr;
             align-items: center;
             gap: 80px;
             max-width: 1500px;
-            width: 100%;
             margin: 0 auto;
             padding: 40px 0;
         }
 
-        /* Coluna esquerda: frase gigante */
         .hero {
             font-size: clamp(2.4rem, 4.6vw, 4.4rem);
             line-height: 1.12;
@@ -57,21 +52,18 @@
         .hero .serif {
             font-family: 'Instrument Serif', Georgia, serif;
             font-weight: 400;
-            letter-spacing: -0.01em;
             font-size: 1.05em;
         }
         .hero .slash {
             font-family: 'Instrument Serif', Georgia, serif;
-            font-weight: 400;
             margin: 0 0.08em;
             color: #333;
         }
 
-        /* Coluna direita: 3 blocos com linha em cima e seta */
         .links-col {
             display: flex;
             flex-direction: column;
-            gap: 96px; /* espaço grande entre os blocos, como no print */
+            gap: 96px;
         }
 
         .link-row {
@@ -86,23 +78,77 @@
             transition: opacity 0.2s ease;
         }
         .link-row:hover { opacity: 0.5; }
-        .link-row .arrow {
-            font-size: 1.3em;
-            line-height: 1;
-            transition: transform 0.2s ease;
-        }
+        .link-row .arrow { font-size: 1.3em; transition: transform 0.2s ease; }
         .link-row:hover .arrow { transform: translateX(5px); }
 
-        /* Responsivo para celular */
+        /* Latest Works section */
+        .works-section {
+            max-width: 1500px;
+            margin: 100px auto 0;
+            padding-top: 48px;
+            border-top: 1.5px solid #000;
+        }
+        .works-section h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #777;
+            margin-bottom: 48px;
+            font-weight: 500;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 32px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .project-info h3 {
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+        .project-meta {
+            font-size: 13px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .project-info p {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.6;
+            max-width: 520px;
+            margin-bottom: 28px;
+        }
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 4px;
+        }
+        .project-link:hover { opacity: 0.6; }
+
+        .project-image img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #f0f0f0;
+            display: block;
+        }
+
         @media (max-width: 900px) {
             body { padding: 24px; }
-            .main {
-                grid-template-columns: 1fr;
-                align-items: start;
-                gap: 64px;
-                padding-top: 60px;
-            }
+            .hero-section { grid-template-columns: 1fr; gap: 64px; padding-top: 40px; }
             .links-col { gap: 56px; }
+            .project-card { grid-template-columns: 1fr; gap: 24px; }
         }
     </style>
 </head>
@@ -111,30 +157,55 @@
     <nav class="top-nav">
         <a href="https://www.linkedin.com/" target="_blank">LI</a>
         <a href="https://github.com/soaresdelapaula" target="_blank">GH</a>
-        <a href="https://twitter.com/" target="_blank">TW</a>
+        <a href="https://www.behance.net/" target="_blank">BE</a>
         <a href="mailto:seuemail@exemplo.com">MAIL</a>
     </nav>
 
-    <main class="main">
+    <!-- Hero -->
+    <section class="hero-section">
         <h1 class="hero">
-            <span class="serif">Hello</span> <span class="slash">/</span> meu portfólio reúne projetos onde design e código entregam qualidade.
+            <span class="serif">Hello</span> <span class="slash">/</span> my portfolio brings together projects where design and code deliver quality.
         </h1>
 
         <div class="links-col">
-            <a class="link-row" href="#sobre">
+            <a class="link-row" href="#about">
                 <span>My structural thinking</span>
                 <span class="arrow">→</span>
             </a>
-            <a class="link-row" href="#trabalhos">
+            <a class="link-row" href="#latest-works">
                 <span>Latest works</span>
                 <span class="arrow">→</span>
             </a>
-            <a class="link-row" href="#experimentos">
+            <a class="link-row" href="#experiments">
                 <span>Computational Experiments</span>
                 <span class="arrow">→</span>
             </a>
         </div>
-    </main>
+    </section>
+
+    <!-- Works -->
+    <section class="works-section" id="latest-works">
+        <h2>Latest works</h2>
+
+        <!-- Project 1: Festival Amplia Design -->
+        <article class="project-card">
+            <div class="project-info">
+                <div class="project-meta">2021 · CESAR School · Information Hierarchy</div>
+                <h3>Festival /Amplia・Design</h3>
+                <p>
+                    A fictional academic project developed for the Information Hierarchy course at CESAR School (Pernambuco, Brazil). It explores information organization, visual identity, and content curation for a design festival featuring real professionals.
+                </p>
+                <a class="project-link" href="https://www.behance.net/gallery/120370311/Festival-AmpliaDesign" target="_blank">
+                    View on Behance →
+                </a>
+            </div>
+            <div class="project-image">
+                <!-- Replace the src below with the cover URL you downloaded from Behance -->
+                <img src="capa-amplia.jpg" alt="Festival Amplia Design cover">
+            </div>
+        </article>
+
+    </section>
 
 </body>
 </html>

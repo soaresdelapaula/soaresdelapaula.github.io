@@ -33,7 +33,7 @@
         }
         .top-nav a:hover { color: #000; }
 
-        /* Hero section com textura de pontilhado leve */
+        /* Hero section com textura de pontilhado mais escura */
         .hero-section {
             position: relative;
             min-height: 82vh;
@@ -46,19 +46,17 @@
             padding: 40px 0;
         }
 
-        /* Textura de pontos cinza leve restrita ao hero */
         .hero-section::before {
             content: "";
             position: absolute;
-            inset: -36px -48px; /* cobre toda a largura da primeira dobra */
-            background-image: radial-gradient(#d9d9d9 1px, transparent 1px);
+            inset: -36px -48px;
+            background-image: radial-gradient(#b0b0b0 1.2px, transparent 1.2px);
             background-size: 18px 18px;
-            opacity: 0.55;
+            opacity: 0.75;
             pointer-events: none;
             z-index: 0;
-            /* esmaece suavemente para baixo e para as bordas */
-            -webkit-mask-image: radial-gradient(ellipse at 35% 45%, black 0%, transparent 75%);
-            mask-image: radial-gradient(ellipse at 35% 45%, black 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at 35% 45%, black 0%, transparent 78%);
+            mask-image: radial-gradient(ellipse at 35% 45%, black 0%, transparent 78%);
         }
 
         .hero {
@@ -119,7 +117,6 @@
             font-weight: 500;
         }
 
-        /* About text */
         .about-text p {
             font-size: 1.15rem;
             line-height: 1.65;
@@ -194,7 +191,6 @@
         <a href="mailto:soaresdelapaula@gmail.com">Email</a>
     </nav>
 
-    <!-- Hero -->
     <section class="hero-section">
         <h1 class="hero">
             <span class="serif">Hello</span> <span class="slash">/</span> I'm Paula, a product designer turning complex systems into clear, human interfaces.
@@ -216,7 +212,6 @@
         </div>
     </section>
 
-    <!-- About -->
     <section class="section" id="about">
         <h2>About me</h2>
         <div class="about-text">
@@ -229,7 +224,6 @@
         </div>
     </section>
 
-    <!-- Works -->
     <section class="section" id="latest-works">
         <h2>Latest works</h2>
 
@@ -240,18 +234,20 @@
                 <p>
                     A fictional academic project developed for the Information Hierarchy course at CESAR School (Pernambuco, Brazil). It explores information organization, visual identity, and content curation for a design festival featuring real professionals.
                 </p>
-                <a class="project-link" href="https://www.behance.net/gallery/120370311/Festival-AmpliaDesign" target="_blank">
-                    View on Behance →
+                <!-- Agora aponta para a página interna -->
+                <a class="project-link" href="festival-amplia.html">
+                    View project →
                 </a>
             </div>
             <div class="project-image">
-                <img src="capa-amplia.jpg" alt="Festival Amplia Design cover">
+                <a href="festival-amplia.html">
+                    <img src="capa-amplia.jpg" alt="Festival Amplia Design cover">
+                </a>
             </div>
         </article>
 
     </section>
 
-    <!-- Teaching & Research -->
     <section class="section" id="teaching-research">
         <h2>Teaching & Research</h2>
         <div class="about-text">

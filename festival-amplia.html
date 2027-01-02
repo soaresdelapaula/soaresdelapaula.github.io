@@ -20,6 +20,22 @@
 
         a { color: inherit; text-decoration: none; }
 
+        /* Barra superior com breadcrumb à esquerda e links à direita, mesma altura */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .back-link {
+            font-size: 13px;
+            color: #777;
+            letter-spacing: 0.5px;
+        }
+        .back-link:hover { color: #000; }
+
         .top-nav {
             display: flex;
             gap: 28px;
@@ -32,17 +48,8 @@
 
         .project-header {
             max-width: 760px;
-            margin: 72px auto 40px;
+            margin: 56px auto 40px;
         }
-        .back-link {
-            display: inline-block;
-            font-size: 13px;
-            color: #777;
-            margin-bottom: 28px;
-            letter-spacing: 0.5px;
-        }
-        .back-link:hover { color: #000; }
-
         .project-meta {
             font-size: 13px;
             color: #777;
@@ -83,7 +90,6 @@
             margin-bottom: 14px;
         }
 
-        /* Capa fora do carrossel */
         .cover {
             max-width: 760px;
             margin: 0 auto 56px;
@@ -95,7 +101,6 @@
             background: #f5f5f5;
         }
 
-        /* Carrossel com menu lateral */
         .carousel-section {
             max-width: 960px;
             margin: 0 auto;
@@ -107,7 +112,6 @@
             align-items: start;
         }
 
-        /* Miniaturas à esquerda */
         .thumbs {
             display: flex;
             flex-direction: column;
@@ -128,12 +132,8 @@
             color: inherit;
         }
         .thumb:hover,
-        .thumb.active {
-            opacity: 1;
-        }
-        .thumb:hover {
-            transform: translateX(3px);
-        }
+        .thumb.active { opacity: 1; }
+        .thumb:hover { transform: translateX(3px); }
         .thumb img,
         .thumb .thumb-video {
             width: 100%;
@@ -158,7 +158,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Palco principal à direita */
         .stage {
             position: relative;
             background: #f5f5f5;
@@ -207,10 +206,10 @@
         }
         .behance-btn:hover { opacity: 0.6; }
 
-        /* Responsivo: no celular, miniaturas viram barra horizontal acima */
         @media (max-width: 768px) {
             body { padding: 24px 24px 60px; }
-            .project-header { margin-top: 48px; }
+            .top-bar { flex-wrap: wrap; gap: 12px; }
+            .project-header { margin-top: 40px; }
             .carousel-layout {
                 grid-template-columns: 1fr;
                 gap: 16px;
@@ -221,22 +220,22 @@
                 gap: 8px;
                 padding-bottom: 6px;
             }
-            .thumb {
-                flex: 0 0 90px;
-            }
+            .thumb { flex: 0 0 90px; }
         }
     </style>
 </head>
 <body>
 
-    <nav class="top-nav">
-        <a href="https://www.linkedin.com/in/soaresdelapaula/" target="_blank">LinkedIn</a>
-        <a href="resume.pdf" target="_blank">Resume</a>
-        <a href="mailto:soaresdelapaula@gmail.com">Email</a>
-    </nav>
+    <div class="top-bar">
+        <a class="back-link" href="index.html">← Back to home</a>
+        <nav class="top-nav">
+            <a href="https://www.linkedin.com/in/soaresdelapaula/" target="_blank">LinkedIn</a>
+            <a href="resume.pdf" target="_blank">Resume</a>
+            <a href="mailto:soaresdelapaula@gmail.com">Email</a>
+        </nav>
+    </div>
 
     <header class="project-header">
-        <a class="back-link" href="index.html">← Back to home</a>
         <div class="project-meta">2021 · CESAR School · Information Hierarchy</div>
         <h1>Festival /Amplia・Design</h1>
         <p class="lead">
@@ -251,108 +250,74 @@
         </p>
     </main>
 
-    <!-- Capa fora do carrossel -->
     <section class="cover">
         <img src="amplia/capa.jpg" alt="Festival Amplia Design cover">
     </section>
 
-    <!-- Carrossel com menu lateral -->
     <section class="carousel-section">
         <div class="carousel-layout">
 
-            <!-- Menu lateral de miniaturas -->
             <div class="thumbs" id="thumbs">
-                <!-- Item 01: vídeo -->
                 <button class="thumb active" data-index="0" type="button">
                     <span class="thumb-video">▶ Play</span>
                     <span class="thumb-label">01 · Motion</span>
                 </button>
-
-                <!-- Item 02: project name -->
                 <button class="thumb" data-index="1" type="button">
                     <img src="amplia/project_name.jpg" alt="Project name">
                     <span class="thumb-label">02 · Name</span>
                 </button>
-
-                <!-- Item 03: typo -->
                 <button class="thumb" data-index="2" type="button">
                     <img src="amplia/typo.jpg" alt="Typography system">
                     <span class="thumb-label">03 · Typography</span>
                 </button>
-
-                <!-- Item 04: colors -->
                 <button class="thumb" data-index="3" type="button">
                     <img src="amplia/colors.jpg" alt="Color palette">
                     <span class="thumb-label">04 · Colors</span>
                 </button>
-
-                <!-- Item 05: glifo -->
                 <button class="thumb" data-index="4" type="button">
                     <img src="amplia/glifo.jpg" alt="Festival glyph">
                     <span class="thumb-label">05 · Glyph</span>
                 </button>
-
-                <!-- Item 06: applications -->
                 <button class="thumb" data-index="5" type="button">
                     <img src="amplia/project_name_applications.jpg" alt="Name applications">
                     <span class="thumb-label">06 · Applications</span>
                 </button>
-
-                <!-- Item 07: event paper -->
                 <button class="thumb" data-index="6" type="button">
                     <img src="amplia/event_paper.jpg" alt="Event paper">
                     <span class="thumb-label">07 · Event paper</span>
                 </button>
-
-                <!-- Item 08: telegram -->
                 <button class="thumb" data-index="7" type="button">
                     <img src="amplia/telegram_message.jpg" alt="Telegram message">
                     <span class="thumb-label">08 · Telegram</span>
                 </button>
             </div>
 
-            <!-- Palco principal -->
             <div>
                 <div class="stage" id="stage">
-                    <!-- Item 0: Vídeo em loop -->
                     <div class="stage-item active" data-index="0">
                         <video id="main-video" autoplay loop muted playsinline preload="auto">
                             <source src="amplia/video_app_amplia.mp4" type="video/mp4">
                             Your browser does not support HTML5 video.
                         </video>
                     </div>
-
-                    <!-- Item 1 -->
                     <div class="stage-item" data-index="1">
                         <img src="amplia/project_name.jpg" alt="Project name — Festival Amplia Design">
                     </div>
-
-                    <!-- Item 2 -->
                     <div class="stage-item" data-index="2">
                         <img src="amplia/typo.jpg" alt="Typography system">
                     </div>
-
-                    <!-- Item 3 -->
                     <div class="stage-item" data-index="3">
                         <img src="amplia/colors.jpg" alt="Color palette">
                     </div>
-
-                    <!-- Item 4 -->
                     <div class="stage-item" data-index="4">
                         <img src="amplia/glifo.jpg" alt="Festival glyph">
                     </div>
-
-                    <!-- Item 5 -->
                     <div class="stage-item" data-index="5">
                         <img src="amplia/project_name_applications.jpg" alt="Name applications">
                     </div>
-
-                    <!-- Item 6 -->
                     <div class="stage-item" data-index="6">
                         <img src="amplia/event_paper.jpg" alt="Event paper">
                     </div>
-
-                    <!-- Item 7 -->
                     <div class="stage-item" data-index="7">
                         <img src="amplia/telegram_message.jpg" alt="Telegram message">
                     </div>
@@ -401,7 +366,6 @@
             stageItems.forEach((s, i) => s.classList.toggle('active', i === index));
             caption.textContent = captions[index] || '';
 
-            // Se o item ativo for o vídeo, tenta dar play de novo
             if (index === 0 && video) {
                 video.play().catch(() => {});
             }
@@ -409,19 +373,15 @@
 
         thumbs.forEach((thumb) => {
             const index = parseInt(thumb.dataset.index, 10);
-            // Hover muda o foco
             thumb.addEventListener('mouseenter', () => activate(index));
-            // Clique também fixa (útil no celular)
             thumb.addEventListener('click', () => activate(index));
             thumb.addEventListener('focus', () => activate(index));
         });
 
-        // Garante que o vídeo toque assim que possível
         window.addEventListener('load', () => {
             if (video) {
                 video.muted = true;
                 video.play().catch(() => {
-                    // Se o navegador bloquear, tenta de novo no primeiro clique/toque na página
                     const resume = () => {
                         video.play().catch(() => {});
                         document.removeEventListener('click', resume);

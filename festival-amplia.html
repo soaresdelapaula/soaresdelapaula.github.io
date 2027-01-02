@@ -32,13 +32,13 @@
 
         .project-header {
             max-width: 760px;
-            margin: 80px auto 48px;
+            margin: 72px auto 40px;
         }
         .back-link {
             display: inline-block;
             font-size: 13px;
             color: #777;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
             letter-spacing: 0.5px;
         }
         .back-link:hover { color: #000; }
@@ -48,17 +48,17 @@
             color: #777;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .project-header h1 {
             font-size: clamp(2.2rem, 4.5vw, 3.6rem);
             font-weight: 500;
             letter-spacing: -0.03em;
             line-height: 1.08;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
         .project-header .lead {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             line-height: 1.6;
             color: #333;
             max-width: 700px;
@@ -66,60 +66,133 @@
 
         .content {
             max-width: 760px;
-            margin: 0 auto 48px;
+            margin: 0 auto 40px;
         }
         .content h2 {
             font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: #777;
-            margin: 40px 0 14px;
+            margin: 36px 0 12px;
             font-weight: 500;
         }
         .content p {
             font-size: 1.05rem;
             line-height: 1.65;
             color: #222;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        /* Galeria menor (760px) */
-        .gallery {
+        /* Capa fora do carrossel */
+        .cover {
             max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 36px;
+            margin: 0 auto 56px;
         }
-        .gallery figure { margin: 0; }
-        .gallery img {
+        .cover img {
             width: 100%;
             height: auto;
             display: block;
             background: #f5f5f5;
         }
-        .gallery figcaption {
+
+        /* Carrossel com menu lateral */
+        .carousel-section {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .carousel-layout {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* Miniaturas à esquerda */
+        .thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .thumb {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            opacity: 0.45;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 0;
+            font-family: inherit;
+            color: inherit;
+        }
+        .thumb:hover,
+        .thumb.active {
+            opacity: 1;
+        }
+        .thumb:hover {
+            transform: translateX(3px);
+        }
+        .thumb img,
+        .thumb .thumb-video {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            background: #f0f0f0;
+        }
+        .thumb .thumb-video {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #555;
+            background: #eaeaea;
+        }
+        .thumb-label {
+            font-size: 11px;
+            color: #666;
+            letter-spacing: 0.5px;
+        }
+
+        /* Palco principal à direita */
+        .stage {
+            position: relative;
+            background: #f5f5f5;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+        .stage-item {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stage-item.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .stage-item img,
+        .stage-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .stage-caption {
             font-size: 13px;
             color: #777;
             margin-top: 10px;
             letter-spacing: 0.3px;
-        }
-
-        /* Vídeo também com largura de 760px */
-        .video-block {
-            max-width: 760px;
-            margin: 0 auto 36px;
-        }
-        .video-block video {
-            width: 100%;
-            height: auto;
-            display: block;
-            background: #f5f5f5;
-        }
-        .video-block figcaption {
-            font-size: 13px;
-            color: #777;
-            margin-top: 10px;
+            min-height: 18px;
         }
 
         .behance-btn {
@@ -134,10 +207,23 @@
         }
         .behance-btn:hover { opacity: 0.6; }
 
-        @media (max-width: 900px) {
+        /* Responsivo: no celular, miniaturas viram barra horizontal acima */
+        @media (max-width: 768px) {
             body { padding: 24px 24px 60px; }
             .project-header { margin-top: 48px; }
-            .gallery { gap: 28px; }
+            .carousel-layout {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .thumbs {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 8px;
+                padding-bottom: 6px;
+            }
+            .thumb {
+                flex: 0 0 90px;
+            }
         }
     </style>
 </head>
@@ -165,61 +251,119 @@
         </p>
     </main>
 
-    <!-- 1. Capa -->
-    <section class="gallery">
-        <figure>
-            <img src="amplia/capa.jpg" alt="Festival Amplia Design cover">
-        </figure>
+    <!-- Capa fora do carrossel -->
+    <section class="cover">
+        <img src="amplia/capa.jpg" alt="Festival Amplia Design cover">
     </section>
 
-    <!-- 2. Vídeo (agora em segundo lugar) -->
-    <figure class="video-block">
-        <video autoplay loop muted playsinline>
-            <source src="amplia/video_app_amplia.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-        </video>
-        <figcaption>App motion — Amplia Design</figcaption>
-    </figure>
+    <!-- Carrossel com menu lateral -->
+    <section class="carousel-section">
+        <div class="carousel-layout">
 
-    <!-- 3. Demais imagens -->
-    <section class="gallery">
-        <figure>
-            <img src="amplia/project_name.jpg" alt="Project name — Festival Amplia Design">
-            <figcaption>Festival /Amplia・Design — project naming</figcaption>
-        </figure>
+            <!-- Menu lateral de miniaturas -->
+            <div class="thumbs" id="thumbs">
+                <!-- Item 01: vídeo -->
+                <button class="thumb active" data-index="0" type="button">
+                    <span class="thumb-video">▶ Play</span>
+                    <span class="thumb-label">01 · Motion</span>
+                </button>
 
-        <figure>
-            <img src="amplia/typo.jpg" alt="Typography system">
-            <figcaption>Typography system</figcaption>
-        </figure>
+                <!-- Item 02: project name -->
+                <button class="thumb" data-index="1" type="button">
+                    <img src="amplia/project_name.jpg" alt="Project name">
+                    <span class="thumb-label">02 · Name</span>
+                </button>
 
-        <figure>
-            <img src="amplia/colors.jpg" alt="Color palette">
-            <figcaption>Color palette</figcaption>
-        </figure>
+                <!-- Item 03: typo -->
+                <button class="thumb" data-index="2" type="button">
+                    <img src="amplia/typo.jpg" alt="Typography system">
+                    <span class="thumb-label">03 · Typography</span>
+                </button>
 
-        <figure>
-            <img src="amplia/glifo.jpg" alt="Festival glyph">
-            <figcaption>Festival glyph</figcaption>
-        </figure>
+                <!-- Item 04: colors -->
+                <button class="thumb" data-index="3" type="button">
+                    <img src="amplia/colors.jpg" alt="Color palette">
+                    <span class="thumb-label">04 · Colors</span>
+                </button>
 
-        <figure>
-            <img src="amplia/project_name_applications.jpg" alt="Project name applications">
-            <figcaption>Name applications</figcaption>
-        </figure>
+                <!-- Item 05: glifo -->
+                <button class="thumb" data-index="4" type="button">
+                    <img src="amplia/glifo.jpg" alt="Festival glyph">
+                    <span class="thumb-label">05 · Glyph</span>
+                </button>
 
-        <figure>
-            <img src="amplia/event_paper.jpg" alt="Event paper">
-            <figcaption>Event paper</figcaption>
-        </figure>
+                <!-- Item 06: applications -->
+                <button class="thumb" data-index="5" type="button">
+                    <img src="amplia/project_name_applications.jpg" alt="Name applications">
+                    <span class="thumb-label">06 · Applications</span>
+                </button>
 
-        <figure>
-            <img src="amplia/telegram_message.jpg" alt="Telegram message">
-            <figcaption>Telegram message</figcaption>
-        </figure>
+                <!-- Item 07: event paper -->
+                <button class="thumb" data-index="6" type="button">
+                    <img src="amplia/event_paper.jpg" alt="Event paper">
+                    <span class="thumb-label">07 · Event paper</span>
+                </button>
+
+                <!-- Item 08: telegram -->
+                <button class="thumb" data-index="7" type="button">
+                    <img src="amplia/telegram_message.jpg" alt="Telegram message">
+                    <span class="thumb-label">08 · Telegram</span>
+                </button>
+            </div>
+
+            <!-- Palco principal -->
+            <div>
+                <div class="stage" id="stage">
+                    <!-- Item 0: Vídeo em loop -->
+                    <div class="stage-item active" data-index="0">
+                        <video id="main-video" autoplay loop muted playsinline preload="auto">
+                            <source src="amplia/video_app_amplia.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                        </video>
+                    </div>
+
+                    <!-- Item 1 -->
+                    <div class="stage-item" data-index="1">
+                        <img src="amplia/project_name.jpg" alt="Project name — Festival Amplia Design">
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="stage-item" data-index="2">
+                        <img src="amplia/typo.jpg" alt="Typography system">
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="stage-item" data-index="3">
+                        <img src="amplia/colors.jpg" alt="Color palette">
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="stage-item" data-index="4">
+                        <img src="amplia/glifo.jpg" alt="Festival glyph">
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="stage-item" data-index="5">
+                        <img src="amplia/project_name_applications.jpg" alt="Name applications">
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="stage-item" data-index="6">
+                        <img src="amplia/event_paper.jpg" alt="Event paper">
+                    </div>
+
+                    <!-- Item 7 -->
+                    <div class="stage-item" data-index="7">
+                        <img src="amplia/telegram_message.jpg" alt="Telegram message">
+                    </div>
+                </div>
+                <div class="stage-caption" id="stage-caption">01 · App motion</div>
+            </div>
+
+        </div>
     </section>
 
-    <main class="content">
+    <main class="content" style="margin-top: 64px;">
         <h2>Approach</h2>
         <p>
             The project focused on hierarchy of information: defining levels of reading, establishing a typographic system, and building a visual language that could scale across print, social media, and on-site signage.
@@ -234,6 +378,61 @@
             View full case on Behance →
         </a>
     </main>
+
+    <script>
+        const thumbs = document.querySelectorAll('.thumb');
+        const stageItems = document.querySelectorAll('.stage-item');
+        const caption = document.getElementById('stage-caption');
+        const video = document.getElementById('main-video');
+
+        const captions = [
+            '01 · App motion',
+            '02 · Project naming',
+            '03 · Typography system',
+            '04 · Color palette',
+            '05 · Festival glyph',
+            '06 · Name applications',
+            '07 · Event paper',
+            '08 · Telegram message'
+        ];
+
+        function activate(index) {
+            thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+            stageItems.forEach((s, i) => s.classList.toggle('active', i === index));
+            caption.textContent = captions[index] || '';
+
+            // Se o item ativo for o vídeo, tenta dar play de novo
+            if (index === 0 && video) {
+                video.play().catch(() => {});
+            }
+        }
+
+        thumbs.forEach((thumb) => {
+            const index = parseInt(thumb.dataset.index, 10);
+            // Hover muda o foco
+            thumb.addEventListener('mouseenter', () => activate(index));
+            // Clique também fixa (útil no celular)
+            thumb.addEventListener('click', () => activate(index));
+            thumb.addEventListener('focus', () => activate(index));
+        });
+
+        // Garante que o vídeo toque assim que possível
+        window.addEventListener('load', () => {
+            if (video) {
+                video.muted = true;
+                video.play().catch(() => {
+                    // Se o navegador bloquear, tenta de novo no primeiro clique/toque na página
+                    const resume = () => {
+                        video.play().catch(() => {});
+                        document.removeEventListener('click', resume);
+                        document.removeEventListener('touchstart', resume);
+                    };
+                    document.addEventListener('click', resume);
+                    document.addEventListener('touchstart', resume);
+                });
+            }
+        });
+    </script>
 
 </body>
 </html>

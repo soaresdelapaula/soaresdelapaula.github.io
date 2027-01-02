@@ -20,6 +20,14 @@
 
         a { color: inherit; text-decoration: none; }
 
+        /* Top bar: links alinhados à direita */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
         .top-nav {
             display: flex;
             gap: 28px;
@@ -27,12 +35,10 @@
             color: #777;
             letter-spacing: 0.3px;
             font-weight: 400;
-            position: relative;
-            z-index: 2;
         }
         .top-nav a:hover { color: #000; }
 
-        /* Hero com pontilhado em cinza #E0E0E0 */
+        /* Hero com pontilhado #E0E0E0 */
         .hero-section {
             position: relative;
             min-height: 82vh;
@@ -182,11 +188,13 @@
 </head>
 <body>
 
-    <nav class="top-nav">
-        <a href="https://www.linkedin.com/in/soaresdelapaula/" target="_blank">LinkedIn</a>
-        <a href="resume.pdf" target="_blank">Resume</a>
-        <a href="mailto:soaresdelapaula@gmail.com">Email</a>
-    </nav>
+    <div class="top-bar">
+        <nav class="top-nav">
+            <a href="https://www.linkedin.com/in/soaresdelapaula/" target="_blank">LinkedIn</a>
+            <a href="resume.pdf" target="_blank">Resume</a>
+            <a href="mailto:soaresdelapaula@gmail.com">Email</a>
+        </nav>
+    </div>
 
     <section class="hero-section">
         <h1 class="hero">
@@ -237,7 +245,8 @@
             </div>
             <div class="project-image">
                 <a href="festival-amplia.html">
-                    <img src="amplia/capa.jpg" alt="Festival Amplia Design cover">
+                    <!-- Agora usando capa2 -->
+                    <img src="amplia/capa2.jpg" alt="Festival Amplia Design cover">
                 </a>
             </div>
         </article>
